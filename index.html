@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Melissa Zamorano Levy - TENS & Salud Digital</title>
+
+<style>
+/* ===========================
+   estilo general
+=========================== */
+body {
+  background: #03121d;
+  font-family: Arial, sans-serif;
+  color: #e8f7ff;
+  margin: 0;
+  overflow-x: hidden;
+}
+html { scroll-behavior: smooth; }
+
+/* ===========================
+   menú
+=========================== */
+.menu {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(0, 20, 40, 0.85);
+  backdrop-filter: blur(8px);
+  padding: 12px 0;
+  z-index: 1000;
+  border-bottom: 1px solid #00c6ff55;
+}
+.menu ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+}
+.menu a {
+  color: #4fe3ff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.1rem;
+  text-shadow: 0 0 8px #00eaff;
+  transition: 0.3s;
+}
+.menu a:hover {
+  color: white;
+  text-shadow: 0 0 15px #00eaff;
+}
+.menu-toggle {
+  display: none;
+  font-size: 2rem;
+  color: #4fe3ff;
+  position: fixed;
+  top: 10px;
+  right: 20px;
+  z-index: 2000;
+  cursor: pointer;
+}
+
+/* ===========================
+   fondo animado
+=========================== */
+.particles {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: url('https://i.imgur.com/9aKxH0R.png');
+  opacity: 0.15;
+  animation: moveParticles 40s linear infinite;
+  z-index: -1;
+}
+@keyframes moveParticles {
+  from { transform: translateY(0); }
+  to { transform: translateY(-2000px); }
+}
+
+/* ===========================
+   animaciones
+=========================== */
+@keyframes glowPulse {
+  0% { filter: drop-shadow(0 0 5px #00eaff); }
+  50% { filter: drop-shadow(0 0 20px #00eaff); }
+  100% { filter: drop-shadow(0 0 5px #00eaff); }
+}
+
+@keyframes floatMedium {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.img-anim {
+  animation: floatMedium 4s ease-in-out infinite,
+             glowPulse 3s ease-in-out infinite,
+             fadeIn 1.2s ease forwards;
+}
+
+/* efecto zoom */
+.hover-zoom {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-zoom:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #00c6ff;
+}
+
+/* titulos */
+.neon-title {
+  color: #4fe3ff;
+  text-shadow: 0 0 12px #00eaff;
+}
+.neon-sub {
+  color: #00c6ff;
+  text-shadow: 0 0 10px #0099cc;
+}
+
+/* ===========================
+   header
+=========================== */
+.perfil-tens {
+  margin-top: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #062233;
+  padding: 40px;
+  border-bottom: 2px solid #00c6ff;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.perfil-foto {
+  width: 180px;
+  border-radius: 50%;
+  border: 3px solid #4fe3ff;
+  box-shadow: 0 0 20px #00c6ff;
+}
+.tens-cruz { width: 120px; }
+
+/* ===========================
+   secciones
+=========================== */
+section {
+  padding: 50px 30px;
+  max-width: 1100px;
+  margin: auto;
+}
+.tens-grid, .acreditaciones-grid, .desc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+.tens-block, .acreditacion-card, .desc-card {
+  background: #082536;
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid #00c6ff55;
+  box-shadow: 0 0 15px #00c6ff33;
+}
+
+/* listas */
+.tens-block ul { list-style: none; padding: 0; }
+.tens-block li {
+  margin-bottom: 8px;
+  padding-left: 20px;
+  position: relative;
+}
+.tens-block li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: #00e6b8;
+}
+
+/* botones */
+.btn-descargar {
+  display: inline-block;
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  padding: 12px 20px;
+  border-radius: 10px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.btn-descargar:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 20px #00c6ff;
+}
+
+/* contacto */
+.contacto {
+  text-align: center;
+  padding-bottom: 80px;
+}
+
+/* botón whatsapp */
+.whatsapp {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: #00e676;
+  color: white;
+  font-size: 2rem;
+  padding: 12px 18px;
+  border-radius: 50%;
+  text-decoration: none;
+  box-shadow: 0 0 15px #00ff9d;
+  transition: 0.3s;
+}
+.whatsapp:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px #00ff9d;
+}
+
+/* ===========================
+   responsive
+=========================== */
+@media (max-width: 900px) {
+  .perfil-tens { text-align: center; justify-content: center; }
+  .perfil-foto { width: 150px; }
+  .tens-cruz { width: 90px; }
+  .menu ul {
+    display: none;
+    flex-direction: column;
+    background: rgba(0, 20, 40, 0.95);
+    padding: 20px;
+    gap: 20px;
+  }
+  .menu.show ul { display: flex; }
+  .menu-toggle { display: block; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="particles"></div>
+
+<div class="menu-toggle" onclick="document.querySelector('.menu').classList.toggle('show')">☰</div>
+
+<nav class="menu">
+  <ul>
+    <li><a href="#tens">servicios</a></li>
+    <li><a href="#acreditaciones">acreditaciones</a></li>
+    <li><a href="#descargables">descargables</a></li>
+    <li><a href="#contacto">contacto</a></li>
+  </ul>
+</nav>
+
+<header class="perfil-tens fade-in">
+  <img src="img/foto-perfil-tens.png" class="perfil-foto img-anim">
+  <div class="perfil-info">
+    <h1 class="neon-title">Melissa Zamorano Levy</h1>
+    <h2 class="neon-sub">Técnico Superior en Enfermería | Tecnóloga en Informática Biomédica | Cuidados a Domicilio</h2>
+    <p>
+      TENS con amplia experiencia en UCI, cuidados críticos y atención domiciliaria. 
+      Realizo curaciones avanzadas, administración de medicamentos, manejo de dispositivos 
+      (SNG, PEG, traqueostomía, colostomía) y monitoreo clínico. Atención profesional, segura 
+      y personalizada directamente en tu hogar.
+    </p>
+  </div>
+  <img src="img/cruz-tens.png" class="tens-cruz img-anim">
+</header>
+
+<section id="tens">
+  <h2 class="neon-title">🩺 servicios profesionales a domicilio</h2>
+  <p style="max-width:900px; margin:auto; text-align:center; margin-bottom:35px;">
+    Técnico Superior en Enfermería con más de 16 años de experiencia en cuidados críticos y atención domiciliaria.
+    Ofrezco cuidados clínicos seguros, humanizados y basados en evidencia directamente en tu hogar.
+  </p>
+
+  <div class="tens-grid">
+
+    <div class="tens-block hover-zoom fade-in">
+      <h3>cuidados clínicos generales</h3>
+      <ul>
+        <li>control y registro de signos vitales.</li>
+        <li>administración segura de medicamentos.</li>
+        <li>curaciones simples y avanzadas.</li>
+        <li>manejo de bombas de infusión.</li>
+        <li>prevención de úlceras por presión.</li>
+      </ul>
+    </div>
+
+    <div class="tens-block hover-zoom fade-in">
+      <h3>alta dependencia y cuidados críticos</h3>
+      <ul>
+        <li>manejo de pacientes ventilados.</li>
+        <li>cuidados respiratorios y oxigenoterapia.</li>
+        <li>manejo de traqueostomía.</li>
+        <li>manejo de colostomía y dispositivos.</li>
+        <li>monitoreo clínico continuo.</li>
+      </ul>
+    </div>
+
+    <div class="tens-block hover-zoom fade-in">
+      <h3>atención domiciliaria integral</h3>
+      <ul>
+        <li>
+          Administración segura de medicamentos por todas las vías clínicas habituales: 
+          oral, subcutánea, intramuscular, endovenosa, rectal, tópica, oftálmica, ótica, nasal, 
+          inhalatoria, sublingual y enteral (SNG/PEG), conforme a indicación médica y protocolos de seguridad.
+        </li>
+        <li>curaciones avanzadas y manejo de heridas.</li>
+        <li>alimentación asistida (oral, SNG, PEG).</li>
+        <li>toma de muestras y trazabilidad.</li>
+        <li>acompañamiento terapéutico y educación familiar.</li>
+      </ul>
+    </div>
+
+    <div class="tens-block hover-zoom fade-in">
+      <h3>gestión, seguridad y salud digital</h3>
+      <ul>
+        <li>bioseguridad y control de infecciones.</li>
+        <li>registro clínico electrónico.</li>
+        <li>reporte de eventos adversos.</li>
+        <li>continuidad del cuidado y calidad del dato.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<section id="acreditaciones">
+  <h2 class="neon-title">🎓 acreditaciones y formación profesional</h2>
+
+  <div class="acreditaciones-grid">
+
+    <div class="acreditacion-card hover-zoom fade-in">
+      <img src="img/acreditada.png" class="img-anim" style="width:100%; height:auto;">
+      <h3>Técnico Superior en Enfermería (TENS)</h3>
+      <p>Duoc UC | experiencia en UCI, UTI, UPC y cuidados críticos.</p>
+    </div>
+
+    <div class="acreditacion-card hover-zoom fade-in">
+      <img src="img/cruz-tens.png" class="img-anim" style="width:100%; height:auto;">
+      <h3>Tecnóloga en Informática Biomédica</h3>
+      <p>Duoc UC | salud digital, HIS, interoperabilidad y datos clínicos.</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="descargables">
+  <h2 class="neon-title">📄 documentos descargables</h2>
+
+  <div class="desc-grid">
+
+    <div class="desc-card hover-zoom fade-in">
+      <h3>título tens</h3>
+      <a href="docs/diploma-de-titulo-digital-tens.pdf" class="btn-descargar" download>descargar pdf</a>
+    </div>
+
+    <div class="desc-card hover-zoom fade-in">
+      <h3>certificado tens</h3>
+      <a href="docs/certificado-tens-melissazamorano.pdf" class="btn-descargar" download>descargar pdf</a>
+    </div>
+
+    <div class="desc-card hover-zoom fade-in">
+      <h3>registro nacional de prestadores</h3>
+      <a href="docs/registro-prestadores-melissazamorano.pdf" class="btn-descargar" download>descargar pdf</a>
+    </div>
+
+    <div class="desc-card hover-zoom fade-in">
+      <h3>currículum vitae</h3>
+      <a href="docs/cv-melissazamorano.pdf" class="btn-descargar" download>descargar pdf</a>
+    </div>
+
+  </div>
+</section>
+
+<section id="contacto" class="contacto">
+  <h2 class="neon-title">📞 agenda tu atención a domicilio</h2>
+  <p>zona de atención: puente alto, la florida, san bernardo, pirque y alrededores.</p>
+  <p><strong>whatsapp:</strong> +56 9 5875 8398</p>
+  <p><strong>email:</strong> melissazamoranolevy34@gmail.com</p>
+  <p><strong>linkedin:</strong> linkedin.com/in/melissa-z-7713a4217</p>
+  <p style="margin-top:20px; font-size:1.1rem; color:#4fe3ff;">
+    atención profesional, segura y personalizada directamente en tu hogar.
+  </p>
+</section>
+
+<a href="https://wa.me/56958758398" class="whatsapp" target="_blank">💬</a>
+
+</body>
+</html>
